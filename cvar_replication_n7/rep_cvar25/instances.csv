@@ -1,0 +1,16 @@
+n,instance_seed,z_opt,exact_rounds,exact_cuts,exact_path_cuts,exact_final_bound,hard,problem
+7,3001,257.0,4,4,0,249,True,atsp
+7,3002,163.0,3,1,0,160,True,atsp
+7,3003,131.0,4,2,0,120,True,atsp
+7,3004,144.0,3,1,0,133,True,atsp
+7,3006,146.0,4,2,0,145,True,atsp
+7,3007,128.0,3,3,0,123,True,atsp
+7,3011,177.0,5,5,0,159,True,atsp
+7,3029,164.0,3,1,0,163,True,atsp
+7,3031,210.0,3,1,0,209,True,atsp
+7,3034,112.0,5,3,0,99,True,atsp
+7,3036,203.0,4,4,0,201,True,atsp
+7,3038,146.0,4,3,0,141,True,atsp
+7,3039,220.0,4,6,0,196,True,atsp
+7,3046,187.0,4,2,0,181,True,atsp
+7,3057,136.0,4,2,0,131,True,atsp

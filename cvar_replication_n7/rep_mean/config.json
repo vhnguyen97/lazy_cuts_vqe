@@ -1,0 +1,46 @@
+{
+  "args": {
+    "ns": [
+      7
+    ],
+    "problem": "atsp",
+    "gap_bins": 3,
+    "tw_width": 400.0,
+    "seed": 3000,
+    "trials": 15,
+    "instances": "hard",
+    "scan_limit": 2000,
+    "methods": [
+      "rand+qaoa",
+      "rand+stoch"
+    ],
+    "layers": 2,
+    "shots": 5,
+    "restarts": 2,
+    "maxiter": 80,
+    "ensemble_size": 4,
+    "max_rounds": 30,
+    "stop": "at-optimum",
+    "dynamic_N": false,
+    "R": 5,
+    "delta_ref": null,
+    "epsilon": 0.05,
+    "inc_frac": 0.5,
+    "mix_frac": 0.5,
+    "no_certify": true,
+    "penalty": null,
+    "no_warm_params": false,
+    "objective": "mean",
+    "cvar_alpha": 0.1,
+    "objective_cut": true,
+    "explore": 0.1,
+    "jobs": 1,
+    "out": "/tmp/rep_mean",
+    "fresh": false,
+    "summary_only": false
+  },
+  "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+  "numpy": "2.5.4",
+  "scipy": "1.18.1",
+  "platform": "Linux-6.18.44-fc-v880-x86_64-with-glibc2.39"
+}
