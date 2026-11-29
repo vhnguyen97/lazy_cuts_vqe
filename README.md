@@ -1,6 +1,6 @@
 # Lazy constraint generation with quantum samplers
 
-Code accompanying the paper *Practicable Quantum Sampling for Complex Integer Programs: A Lazy Constraint Generation Scheme* (V. H. Nguyen, submitted to ACM Transactions on Quantum Computing).
+Code accompanying the paper *Making Quantum Sampling Practicable for Complex Integer Programs: A Lazy Constraint Generation Scheme* (V. H. Nguyen, submitted to ACM Transactions on Quantum Computing).
 
 The code implements an exact cutting-plane loop driven by a sampler. At every round, the sampler proposes integer points of the embedded set (cycle covers for the routing problems, one-hot assignments for the generalized assignment problem). Every infeasible sample is separated by a violated inequality of the integer formulation, which then enters the sampled objective as a penalty, and every feasible sample updates the incumbent. No branching and no fractional separation are involved. Variational quantum circuits are simulated exactly (statevector), together with their interference-free classical analogues and idealized reference samplers.
 
@@ -59,6 +59,26 @@ python sensitivity.py "default:conf2_atsp_n8,conf2_tw_n8" \
     "CVaR:sens_cvar_atsp,sens_cvar_atsptw" --out sensitivity
 python compare_configs.py "default:conf2_atsp_n8,conf2_tw_n8" \
     "CVaR:sens_cvar_atsp,sens_cvar_atsptw"
+```
+
+### Replication of the CVaR effect (Section 6.2)
+
+The folder `data/cvar_replication_n7/` contains the replication on fifteen fresh hard ATSP instances with seven cities (seeds from 3000), comparing the expected-energy objective with the CVaR objective at α = 0.1 and α = 0.25. It was obtained with:
+
+```bash
+common="--ns 7 --instances hard --trials 15 --seed 3000 --layers 2 \
+  --methods rand+qaoa rand+stoch --objective-cut --explore 0.1 --no-certify \
+  --stop at-optimum --shots 5 --max-rounds 30 --restarts 2 --maxiter 80"
+python run_experiments.py $common --out rep_mean
+python run_experiments.py $common --objective cvar --cvar-alpha 0.1 --out rep_cvar10
+python run_experiments.py $common --objective cvar --cvar-alpha 0.25 --out rep_cvar25
+```
+
+and analyzed with:
+
+```bash
+python compare_configs.py "mean:rep_mean" "CVaR 0.1:rep_cvar10" "CVaR 0.25:rep_cvar25"
+python sensitivity.py "mean:rep_mean" "CVaR 0.1:rep_cvar10" "CVaR 0.25:rep_cvar25" --out replication
 ```
 
 ## Problems (`--problem`)
